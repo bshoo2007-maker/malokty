@@ -1,176 +1,71 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Love ❤️</title>
+<title>Ba7ebky ya Maloktyyyyy ❤️</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
+    flex-direction: column;
+    background: radial-gradient(circle, #500018, #17000b 65%, #050005);
+    font-family: Georgia, serif;
     color: white;
-    text-align: center;
-    background: radial-gradient(circle, #291329, #09060F);
-}
-
-.container {
-    padding: 25px;
-    z-index: 2;
 }
 
 .heart {
-    font-size: 100px;
+    font-size: 145px;
     cursor: pointer;
-    animation: beat 1s infinite;
-    filter: drop-shadow(0 0 15px #8B0000);
+    border: none;
+    background: transparent;
+    animation: heartbeat 1.1s infinite;
+    filter: drop-shadow(0 0 20px #ff003c);
+    z-index: 2;
 }
 
-@keyframes beat {
-    50% {
-        transform: scale(1.2);
-    }
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
 }
 
 h1 {
-    font-size: 30px;
-    color: #DDA6C4;
+    margin-top: 30px;
+    font-size: 45px;
+    text-align: center;
+    color: #ffb5cc;
+    text-shadow: 0 0 15px #ff1744, 0 0 35px #ff1744;
 }
 
-.subtitle {
-    font-size: 18px;
-    color: #C9A9BC;
-}
-
-.overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 2, 10, .96);
-    z-index: 5;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-    overflow-y: auto;
-}
-
-.message-box {
-    width: 100%;
-    max-width: 430px;
-    background: #291329;
-    border: 1px solid #75405F;
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 0 30px #8B000033;
-    margin: auto;
-}
-
-.message-box h2 {
-    color: #DDA6C4;
-}
-
-.message-box p {
-    line-height: 1.9;
-    font-size: 17px;
-}
-
-.envelope {
-    width: 190px;
-    height: 120px;
-    margin: 35px auto 15px;
-    position: relative;
-    cursor: pointer;
-    background: #55243F;
-    border-radius: 5px;
-    box-shadow: 0 8px 20px #0008;
-}
-
-.envelope::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: #71304B;
-    clip-path: polygon(0 0, 50% 60%, 100% 0);
-    transform-origin: top;
-    transition: transform .7s;
-    z-index: 3;
-}
-
-.envelope::after {
-    content: "❤️";
-    position: absolute;
-    top: 45px;
-    left: 78px;
-    font-size: 35px;
-    z-index: 4;
-    filter: brightness(.65) saturate(1.5);
-}
-
-.envelope.open::before {
-    transform: rotateX(180deg);
-}
-
-.letter {
-    display: none;
+p {
     margin-top: 20px;
-    padding: 20px;
-    background: #241326;
-    color: #E7D6E0;
-    border: 1px solid #75405F;
-    border-radius: 12px;
-    line-height: 1.9;
-    animation: appear .8s ease;
-}
-
-.letter h2 {
-    color: #DDA6C4;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-button {
-    border: 1px solid #8B0000;
-    background: #5B101A;
-    color: white;
-    padding: 10px 25px;
-    border-radius: 25px;
-    cursor: pointer;
-    font-size: 16px;
-    margin-top: 15px;
+    font-size: 22px;
+    text-align: center;
+    text-shadow: 0 0 15px #ff6688;
 }
 
 .hint {
-    color: #BDA2B4;
-    font-size: 14px;
+    font-size: 15px;
+    color: #ffb5cc;
+    margin-top: 25px;
 }
 
-.floating-heart {
-    position: fixed;
-    bottom: -30px;
-    animation: floatUp 7s linear infinite;
-    opacity: .8;
-    z-index: 1;
-    color: #8B0000;
-    filter: drop-shadow(0 0 5px #B30000);
+.floating {
+    position: absolute;
+    bottom: -50px;
+    color: #ff4d79;
+    animation: floatUp linear forwards;
+    pointer-events: none;
 }
 
 @keyframes floatUp {
@@ -180,130 +75,124 @@ button {
     }
 }
 
+/* Hidden message */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 0, 10, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.6s;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.message {
+    width: 85%;
+    max-width: 450px;
+    padding: 40px 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #65001f, #1a0010);
+    border: 2px solid #ff4d79;
+    border-radius: 25px;
+    box-shadow: 0 0 40px #ff1744;
+    transform: scale(0.5);
+    transition: 0.6s;
+}
+
+.overlay.show .message {
+    transform: scale(1);
+}
+
+.message h2 {
+    color: #ff8eae;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.message p {
+    line-height: 1.7;
+    font-size: 19px;
+}
+
+.close {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    background: #ff1744;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<button class="heart" onclick="openMessage()">❤️</button>
 
-    <div class="heart" onclick="openMessage()">❤️</div>
+<h1>Ba7ebky ya Maloktyyyyy ❤️</h1>
 
-    <h1>Ba7ebky ya Maloktyyyyy ❤️</h1>
+<p>You are my everything ❤️</p>
 
-    <p class="subtitle">You are my everything ❤️</p>
-
-    <p>Click the heart ❤️</p>
-
-</div>
+<div class="hint">Click the heart for a surprise 💌</div>
 
 <div class="overlay" id="overlay">
-
-    <div class="message-box">
-
+    <div class="message">
         <h2>For You, My Love ❤️</h2>
 
         <p>
             You are my favorite person.
+            <br>
             You make every day more beautiful.
+            <br>
             I am so lucky to have you.
+            <br>
             Ba7ebky ya Maloktyyyyy ❤️
         </p>
 
-        <h3 style="color:#DDA6C4">
-            💌 مفاجأة صغيرة ليكي
-        </h3>
-
-        <p class="hint">
-            اضغطي على الظرف عشان تفتحي رسالتك ❤️
-        </p>
-
-        <div class="envelope"
-             id="envelope"
-             onclick="openLetter()">
-        </div>
-
-        <div class="letter" id="letter">
-
-            <h2>إلى ملوكة ❤️</h2>
-
-            <p>
-                في حاجة بقالي فترة عايز أقولها،
-                وكل مرة كنت بتردد ومش عارف أبدأ إزاي...
-
-                يمكن الكلام مش هيقدر يوصف إحساسي،
-                بس أنا حابب أكون صريح معاكي لأول مرة.
-
-                وجودك في حياتي بقى حاجة جميلة،
-                وبقيتي شخص مميز جدًا بالنسبالي.
-
-                مش مستني منك رد معين،
-                أنا بس كان نفسي تعرفي إن إحساسي ناحيتك
-                أكبر من مجرد إعجاب...
-
-                <br><br>
-
-                أنا بحبك يا ملوكة ❤️
-
-                <br><br>
-
-                ومن قلبي، ليكي إنتِ ❤️
-            </p>
-
-        </div>
-
-        <button onclick="closeMessage()">Close ❤️</button>
-
+        <button class="close" onclick="closeMessage()">
+            Close ❤️
+        </button>
     </div>
-
 </div>
 
 <script>
 
 function openMessage() {
-    document.getElementById("overlay").style.display = "flex";
+    document.getElementById("overlay").classList.add("show");
 }
 
 function closeMessage() {
-    document.getElementById("overlay").style.display = "none";
-
-    document.getElementById("letter").style.display = "none";
-
-    document.getElementById("envelope").classList.remove("open");
-}
-
-function openLetter() {
-    const envelope = document.getElementById("envelope");
-    const letter = document.getElementById("letter");
-
-    if (letter.style.display === "block") {
-        return;
-    }
-
-    envelope.classList.add("open");
-
-    setTimeout(function() {
-        letter.style.display = "block";
-    }, 500);
+    document.getElementById("overlay").classList.remove("show");
 }
 
 function createHeart() {
     const heart = document.createElement("div");
 
-    heart.className = "floating-heart";
-    heart.innerHTML = "❤️";
+    heart.className = "floating";
+    heart.innerHTML = Math.random() > 0.5 ? "❤" : "♡";
 
     heart.style.left = Math.random() * 100 + "vw";
-
-    heart.style.fontSize =
-        (15 + Math.random() * 20) + "px";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
 
     document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 7000);
+    setTimeout(() => heart.remove(), 10000);
 }
 
-setInterval(createHeart, 700);
+setInterval(createHeart, 300);
 
 </script>
 
